@@ -1,4 +1,4 @@
-﻿long FollowRoute(string route)
+﻿long FollowRoute(IEnumerable<char> route)
 {
     const string order = "roygbv";
     long total = 0;
@@ -31,11 +31,9 @@ long LongestRoute(string route)
      * then all the distance 5s (v - which becomes distance 6 after the first),
      * then repeat for for the remaining letters.
      */
-    const string priority = "rvbgyo"; 
-    char[] routeArray = [.. route];
-    routeArray.Sort((a, b) => priority.IndexOf(a) - priority.IndexOf(b));
-    var newRoute = new string(routeArray);
+    const string priority = "rvbgyo";
 
+    var newRoute = route.OrderBy(priority.IndexOf);
     return FollowRoute(newRoute);
 }
 
