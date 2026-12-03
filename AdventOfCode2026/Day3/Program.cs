@@ -59,10 +59,13 @@ public static class Counter
                 if (map[y][x] != '#') continue;
 
                 // Find the next # that is to the right and below this one.
-                for (var y2 = y; y2 < row.Length; y2++)
+                var remainingHeight = map.Length - y;
+
+                for (var y2 = y; y2 < map.Length - 1; y2++)
                 {
-                    var row2 = map[y2];
-                    for (var x2 = x + 1; x2 < row2.Length; x2++) 
+                    // Limit x search to as much map height as we have left.
+                    var maxX2 = Math.Min(x + map.Length - y2, map[y2].Length);
+                    for (var x2 = x + 1; x2 < maxX2; x2++) 
                     {
                         if (map[y2][x2] != '#') continue;
 
