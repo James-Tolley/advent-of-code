@@ -2,5 +2,7 @@
   <Project Path="Day1/Day1.csproj" />
   <Project Path="Day2/Day2.csproj" Id="369b635f-8c2e-4bb2-aa94-9156cbad37e3" />
   <Project Path="Day3/Day3.csproj" Id="9ba3aad4-6b5c-42da-a94f-07990a10ecc0" />
+  <Project Path="Day4.Tests/Day4.Tests.csproj" Id="1cf71c17-8831-4c20-925b-f5939c14b19f" />
+  <Project Path="Day4/Day4.csproj" Id="9f3c0536-c69b-4508-9332-2aa497fdfc64" />
   <Project Path="Shared/Shared.csproj" Id="8d4705fc-3c3f-45af-9ff1-9c19e7d6992d" />
 </Solution>
