@@ -69,14 +69,14 @@ static int Execute(int value, string instruction)
 {
     return instruction switch
     {
-        "[5]" => value == 0 ? 5 : int.Parse(value.ToString() + "5"),
+        "[5]" => value * 10 + 5,
         "[*7]" => value * 7,
         "[*6]" => value * 6,
         "[1->9]" => int.Parse(value.ToString().Replace('1', '9')),
         "[oct]" => int.Parse(Convert.ToString(value, 8)),
-        "[bksp]" => value <= 9 ? 0 : int.Parse(value.ToString()[..^1]),
-        "[9]" => value == 0 ? 9 : int.Parse(value.ToString() + "9"),
-        "[/2]" => value /= 2,
+        "[bksp]" => value / 10,
+        "[9]" => value * 10 + 9,
+        "[/2]" => value / 2,
         "[0->8]" => int.Parse(value.ToString().Replace('0', '8')),
         _ => throw new NotImplementedException(nameof(instruction))
     };
