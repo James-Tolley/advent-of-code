@@ -3,14 +3,15 @@ using System.Diagnostics;
 
 // input is so small I'm going to be lazy and not even attempt to parse the instructions
 var input = "[5] [*7] [*6] [1->9] [oct] [bksp] [9] [/2] [0->8]".Split(' ');
-
-var part1 = Part1(input);
-Console.WriteLine($"Part1: {part1}");
-
 var sw = Stopwatch.StartNew();
+var part1 = Part1(input);
+sw.Stop();
+Console.WriteLine($"Part1: {part1} in {sw.FormatPretty()}");
+
+sw.Restart();
 var part2 = Part2(input);
 sw.Stop();
-Console.WriteLine($"Part2: {part2} in {Time.FormatTicks(sw.ElapsedTicks)}");
+Console.WriteLine($"Part2: {part2} in {sw.FormatPretty()}");
 
 // 3 presses from 9 buttons is 9^3 = 729 combinations (order matters)
 int Part1(string[] instructions)

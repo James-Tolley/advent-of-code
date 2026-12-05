@@ -8,14 +8,14 @@ var sw = Stopwatch.StartNew();
 var part1Total = lines.Sum(SequenceSolver.FindLength);
 sw.Stop();
 
-Console.WriteLine($"Sum of sequence lengths: {part1Total} in {Time.FormatTicks(sw.ElapsedTicks)}");
+Console.WriteLine($"Sum of sequence lengths: {part1Total} in {sw.FormatPretty()}");
 
 
 var wholeCode = string.Join(null, lines);
 sw.Restart();
 var part2Total = SequenceSolver.FindLength(wholeCode);
 sw.Stop();
-Console.WriteLine($"Whole code sequence length: {part2Total} in {Time.FormatTicks(sw.ElapsedTicks)}");
+Console.WriteLine($"Whole code sequence length: {part2Total} in {sw.FormatPretty()}");
 
 
 public static class SequenceSolver

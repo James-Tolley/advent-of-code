@@ -5,6 +5,7 @@ var input = Map.LoadFromFile("input.txt");
 
 Counter.CountSquares(input);
 Counter.CountRotatedSquares(input);
+Counter.CountRotatedSquares2(input);
 
 public static class Counter
 {
@@ -42,7 +43,7 @@ public static class Counter
         }
 
         sw.Stop();
-        Console.WriteLine($"Found {count} squares in {Time.FormatTicks(sw.ElapsedTicks)}");
+        Console.WriteLine($"Found {count} squares in {sw.FormatPretty()}");
     }
 
     public static void CountRotatedSquares(char[][] map)
@@ -84,7 +85,55 @@ public static class Counter
                 }
             }
         }
+        sw.Stop();
+        Console.WriteLine($"Found {count} rotated squares in {sw.FormatPretty()}");
+    }
 
-        Console.WriteLine($"Found {count} rotated squares in {Time.FormatTicks(sw.ElapsedTicks)}");
+    public static void CountRotatedSquares2(char[][] map)
+    {
+        var sw = Stopwatch.StartNew();
+
+        // Build a list of just the trees. 
+        var trees = new List<(int x, int y)>();
+        for (var y = 0; y < map.Length; y++)
+        {
+            for (var x = 0; x < map.Length; x++)
+            {
+                if (map[y][x] == '#')
+                {
+                    trees.Add((x, y));
+                }
+            }
+        }
+
+        int count = 0;
+        for (var i = 0; i < trees.Count; i++)
+        {
+            var tree = trees[i];
+            var (x, y) = tree;
+
+            for (var j = i + 1; j < trees.Count; j++)
+            {
+                var next = trees[j];
+                if (next.x <= x) continue; // trees are already in y order.
+
+                var (x2, y2) = next;
+                var dy = y2 - y;
+                var dx = x2 - x;
+
+                if (x < dy) break; // no room for point 4
+
+                (int x3, int y3) = (x2 - dy, y2 + dx); // continue clockwise right from point 2 
+                (int x4, int y4) = (x - dy, y + dx); // anticlockwise from start
+                if (y3 >= map[0].Length) continue;
+
+                if (map[y3][x3] == '#' && map[y4][x4] == '#')
+                {
+                    count++;
+                }
+            }
+        }
+        sw.Stop();
+        Console.WriteLine($"Found {count} rotated squares (with index) in {sw.FormatPretty()}");
     }
 }
