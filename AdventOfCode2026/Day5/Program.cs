@@ -1,8 +1,16 @@
-﻿
+﻿using Shared;
+using System.Diagnostics;
+
 // input is so small I'm going to be lazy and not even attempt to parse the instructions
 var input = "[5] [*7] [*6] [1->9] [oct] [bksp] [9] [/2] [0->8]".Split(' ');
 
-Console.WriteLine(Part1(input));
+var part1 = Part1(input);
+Console.WriteLine($"Part1: {part1}");
+
+var sw = Stopwatch.StartNew();
+var part2 = Part2(input);
+sw.Stop();
+Console.WriteLine($"Part2: {part2} in {Time.FormatTicks(sw.ElapsedTicks)}");
 
 // 3 presses from 9 buttons is 9^3 = 729 combinations (order matters)
 int Part1(string[] instructions)
@@ -30,6 +38,31 @@ int Part1(string[] instructions)
     }
 
     return total;
+}
+
+long Part2(string[] instructions)
+{
+    var seen = new HashSet<int>();
+
+    return Sum(0);
+
+    long Sum(int value)
+    {
+        if (seen.Contains(value)) return 0;
+        seen.Add(value);
+
+        long total = value;
+        foreach (var instruction in instructions)
+        {
+            var newValue = Execute(value, instruction);
+
+            if (newValue >= 10000) continue; // too large
+            if (seen.Contains(newValue)) continue; // Seen everything past here
+            total += Sum(newValue);
+        }
+        
+        return total;
+    }
 }
 
 static int Execute(int value, string instruction)
