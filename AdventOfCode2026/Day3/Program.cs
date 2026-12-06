@@ -1,16 +1,16 @@
 ﻿using Shared;
 using System.Diagnostics;
 
-var input = Map.LoadFromFile("input.txt");
+var lines = File.ReadAllLines("input.txt");
 
-Counter.CountSquares(input);
-Counter.CountRotatedSquares(input);
-Counter.CountRotatedSquares2(input);
+Counter.CountSquares(lines);
+Counter.CountRotatedSquares(lines);
+Counter.CountRotatedSquares2(lines);
 
 public static class Counter
 {
 
-    public static void CountSquares(char[][] map)
+    public static void CountSquares(string[] map)
     {
         var sw = Stopwatch.StartNew();
 
@@ -46,7 +46,7 @@ public static class Counter
         Console.WriteLine($"Found {count} squares in {sw.FormatPretty()}");
     }
 
-    public static void CountRotatedSquares(char[][] map)
+    public static void CountRotatedSquares(string[] map)
     {
         var sw = Stopwatch.StartNew();
 
@@ -89,7 +89,7 @@ public static class Counter
         Console.WriteLine($"Found {count} rotated squares in {sw.FormatPretty()}");
     }
 
-    public static void CountRotatedSquares2(char[][] map)
+    public static void CountRotatedSquares2(string[] map)
     {
         var sw = Stopwatch.StartNew();
 
@@ -115,7 +115,9 @@ public static class Counter
             for (var j = i + 1; j < trees.Count; j++)
             {
                 var next = trees[j];
-                if (next.x <= x) continue; // trees are already in y order.
+                // Find the next tree to the right of this one.
+                // Trees are already in y order so will automatically be at or below.
+                if (next.x <= x) continue; 
 
                 var (x2, y2) = next;
                 var dy = y2 - y;
@@ -136,4 +138,5 @@ public static class Counter
         sw.Stop();
         Console.WriteLine($"Found {count} rotated squares (with index) in {sw.FormatPretty()}");
     }
+
 }
