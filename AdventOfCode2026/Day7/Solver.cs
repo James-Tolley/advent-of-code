@@ -8,6 +8,8 @@
      * A is between B and C => A = (B + C) / 2 
      *                      => 2A = (B + C)
      *                      => 2A - B - C = (0,0)
+     *                      
+     * Then use Guassian Elimination to collapse the equiations https://en.wikipedia.org/wiki/Gaussian_elimination
      */
     internal class Solver(string[] instructions)
     {

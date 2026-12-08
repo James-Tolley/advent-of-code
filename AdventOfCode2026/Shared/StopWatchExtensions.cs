@@ -10,7 +10,7 @@ namespace Shared
             {
                 < TimeSpan.TicksPerMillisecond => $"{sw.ElapsedTicks / TimeSpan.TicksPerMicrosecond}us",
                 < TimeSpan.TicksPerSecond => $"{sw.ElapsedTicks / TimeSpan.TicksPerMillisecond}ms",
-                _ => $"{sw.ElapsedTicks / TimeSpan.TicksPerMinute}s",
+                _ => $"{sw.ElapsedTicks / TimeSpan.TicksPerSecond}s",
             };
         }
     }
