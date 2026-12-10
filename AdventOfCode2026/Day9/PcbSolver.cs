@@ -1,10 +1,8 @@
 ﻿namespace Day9
 {
-    public class PcbSolver
+    public class PcbSolver(char[][] map)
     {
-        private readonly Cell[][] _map;
-
-        public PcbSolver(char[][] map) => _map = [.. map.Select(r => r.Select(c => new Cell(c)).ToArray())];
+        private readonly Cell[][] _map = [.. map.Select(r => r.Select(c => new Cell(c)).ToArray())];
 
         public void Draw()
         {
@@ -103,7 +101,7 @@
                     stack.Push((c.x + 1, c.y));
                     stack.Push((c.x - 1, c.y));
                     stack.Push((c.x, c.y + 1));
-                    stack.Push((c.x, c.y - 1)); ;
+                    stack.Push((c.x, c.y - 1));
                 }
             }
 
