@@ -2,14 +2,13 @@
 {
     public class Maze
     {
-
         public List<Node> Nodes { get; } = [];
 
         public Maze(char[][] map)
         {
             for (var y = 0; y < map.Length; y++)
             {
-                Node? prev = null; // minor optimisation to avoid searching for up west neighbour
+                Node? prev = null; // minor optimisation to avoid searching for west neighbour when we've just used it.
                 for (var x = 0; x < map[y].Length; x++)
                 {
                     if (map[y][x] == '#')
@@ -37,7 +36,11 @@
             }
         }
 
-        public List<Node> Solve(Node start)
+        /// <summary>
+        ///     Solves a maze using BFS.
+        /// </summary>
+        /// <remarks>Guarantees shortest path. Does not require weights or heuristics</remarks>
+        public static List<Node> Solve(Node start)
         {
             var queue = new Queue<Node>();
             var visited = new HashSet<Node>();
@@ -65,20 +68,20 @@
                 }
             }
 
-            List<Node> ReconstructPath(Node start, Node? current)
-            {
-                List<Node> path = [];
-                while (current != null && current != start)
-                {
-                    path.Add(current);
-                    current = current.Parent;
-                }
+            return []; // no path
+        }
 
-                path.Reverse();
-                return path;
+        private static List<Node> ReconstructPath(Node start, Node? current)
+        {
+            List<Node> path = [];
+            while (current != null && current != start)
+            {
+                path.Add(current);
+                current = current.Parent;
             }
 
-            return []; // no path
+            path.Reverse();
+            return path;
         }
     }
 

@@ -22,7 +22,7 @@ long SolvePart1(List<List<string>> regions)
         var maze = new Maze(input);
 
         var starts = maze.Nodes.Where(n => n.Value == '@');
-        var regionSum = starts.Sum(s => maze.Solve(s).Count);
+        var regionSum = starts.Sum(s => Maze.Solve(s).Count);
 
         total *= regionSum;
     }
