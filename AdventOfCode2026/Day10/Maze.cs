@@ -18,11 +18,14 @@
                     }
 
                     var node = new Node(x, y, map[y][x]);
-                    var n = Nodes.FirstOrDefault(n => n.X == x && n.Y == y - 1);
-                    if (n != null)
+
+                    // Link north and west neighbours.
+                    // Skip east and south as we'll link them when we get to them.
+                    var north = Nodes.FirstOrDefault(n => n.X == x && n.Y == y - 1);
+                    if (north != null)
                     {
-                        n.Neighbours.Add(node);
-                        node.Neighbours.Add(n);
+                        north.Neighbours.Add(node);
+                        node.Neighbours.Add(north);
                     }
                     if (prev != null)
                     {
