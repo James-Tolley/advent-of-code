@@ -1,0 +1,94 @@
+﻿namespace Day10
+{
+    public class Maze
+    {
+
+        public List<Node> Nodes { get; } = [];
+
+        public Maze(char[][] map)
+        {
+            for (var y = 0; y < map.Length; y++)
+            {
+                Node? prev = null; // minor optimisation to avoid searching for up west neighbour
+                for (var x = 0; x < map[y].Length; x++)
+                {
+                    if (map[y][x] == '#')
+                    {
+                        prev = null;
+                        continue; // wall
+                    }
+
+                    var node = new Node(x, y, map[y][x]);
+                    var n = Nodes.FirstOrDefault(n => n.X == x && n.Y == y - 1);
+                    if (n != null)
+                    {
+                        n.Neighbours.Add(node);
+                        node.Neighbours.Add(n);
+                    }
+                    if (prev != null)
+                    {
+                        prev.Neighbours.Add(node);
+                        node.Neighbours.Add(prev);
+                    }
+
+                    Nodes.Add(node);
+                    prev = node;
+                }
+            }
+        }
+
+        public List<Node> Solve(Node start)
+        {
+            var queue = new Queue<Node>();
+            var visited = new HashSet<Node>();
+
+            queue.Enqueue(start);
+            visited.Add(start);
+
+            while (queue.TryDequeue(out var current))
+            {
+                if (current.Value == 'S')
+                {
+                    // goal reached
+                    return ReconstructPath(start, current);
+                }
+
+                foreach (var neighbour in current.Neighbours)
+                {
+                    if (visited.Contains(neighbour))
+                    {
+                        continue;
+                    }
+                    visited.Add(neighbour);
+                    neighbour.Parent = current;
+                    queue.Enqueue(neighbour);
+                }
+            }
+
+            List<Node> ReconstructPath(Node start, Node? current)
+            {
+                List<Node> path = [];
+                while (current != null && current != start)
+                {
+                    path.Add(current);
+                    current = current.Parent;
+                }
+
+                path.Reverse();
+                return path;
+            }
+
+            return []; // no path
+        }
+    }
+
+    public class Node(int x, int y, char value)
+    {
+        public List<Node> Neighbours { get; } = [];
+
+        public Node? Parent { get; set; }
+        public int X { get; } = x;
+        public int Y { get; } = y;
+        public char Value { get; } = value;
+    }
+}
