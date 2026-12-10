@@ -14,7 +14,7 @@ namespace Day8.Tests
                 .Concat(new Rope<char>("fghij".AsMemory()));
 
             rope.Length.Should().Be(10);
-            var s = new string(rope.ToArray());
+            var s = new string([.. rope]);
             s.Should().Be("abcdefghij");
         }
 
@@ -26,7 +26,7 @@ namespace Day8.Tests
                            .Slice(1, 2);
 
             rope.Length.Should().Be(2);
-            var s = new string(rope.ToArray());
+            var s = new string([.. rope]);
             s.Should().Be("bc");
         }
 
@@ -37,7 +37,7 @@ namespace Day8.Tests
                            .Reverse();
 
             rope.Length.Should().Be(5);
-            var s = new string(rope.ToArray());
+            var s = new string([.. rope]);
             s.Should().Be("edcba");
         }
 
@@ -53,10 +53,10 @@ namespace Day8.Tests
                 n++;
             }
 
-            Console.WriteLine(new string(rope.ToArray()));
+            Console.WriteLine(new string([.. rope]));
             rope = rope.Slice(59, 8);
 
-            var s = new string(rope.ToArray());
+            var s = new string([.. rope]);
             s.Should().Be("dceacbed");
         }
 
@@ -71,7 +71,7 @@ namespace Day8.Tests
                 rope = rope.Concat(rope.Slice(n, n + 1).Reverse());
             }
             rope = rope.Slice(49000, 5);
-            var s = new string(rope.ToArray());
+            var s = new string([.. rope]);
             s.Should().Be("xxxxx");
         }
     }
